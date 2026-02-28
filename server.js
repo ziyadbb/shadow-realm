@@ -18,7 +18,9 @@ const SECRET = process.env.JWT_SECRET || 'shadowrealm_jwt_secret_2025';
 // ─── Persistent storage ───────────────────────────────────────────────────────
 // On Railway, /tmp is writable. For true persistence use Railway volumes or a DB.
 // For simplicity we use a local file — works fine for personal use.
-const DB_FILE = path.join(__dirname, 'db.json');
+// Use DATA_DIR env var (Railway Volume) for persistence, fallback to local
+const DATA_DIR = process.env.DATA_DIR || __dirname;
+const DB_FILE  = path.join(DATA_DIR, 'db.json');
 
 function loadDB() {
   try {
